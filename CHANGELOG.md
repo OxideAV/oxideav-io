@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.1](https://github.com/OxideAV/oxideav-io/compare/v0.2.0...v0.2.1) - 2026-12-13
+
+### Other
+
+- Check raw MP3 probe duration at each complete frame after tail flush
+
 ## [0.2.0](https://github.com/OxideAV/oxideav-io/compare/v0.1.2...v0.2.0) - 2026-12-13
 
 ### Other
