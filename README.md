@@ -218,6 +218,7 @@ match info.kind {
             }
         }
     }
+    _ => println!("other media"),
 }
 # Ok::<(), oxideav_io::Error>(())
 ```
@@ -363,10 +364,8 @@ out of scope for now.
 use oxideav_io::{transcode_with, Source, Sink, TranscodeOptions, Transform};
 # let ctx = oxideav_core::RuntimeContext::new();
 
-let opts = TranscodeOptions {
-    transforms: vec![Transform::Resize { width: 320, height: 240 }],
-    ..Default::default()
-};
+let opts = TranscodeOptions::new()
+    .with_transform(Transform::Resize { width: 320, height: 240 });
 let mut out = Vec::new();
 transcode_with(&ctx, Source::Path("in.png".as_ref()), Sink::Buffer(&mut out), &opts)?;
 # Ok::<(), oxideav_io::Error>(())
