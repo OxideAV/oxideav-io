@@ -79,8 +79,10 @@ oxideav-image-filter = { version = "0.1", optional = true }
 # the workspace's pure aggregator and is never a hard dependency here.
 oxideav-meta = { version = "0.0", optional = true }
 # Eager PDF + Scene types (behind `pdf`).
-oxideav-pdf = { version = "0.2", optional = true }
-oxideav-scene = { version = "0.1", optional = true }
+# PDF and this crate exchange Scene values, so both must resolve the same
+# Scene version. Upgrade PDF to 0.3 before upgrading Scene to 0.2.
+oxideav-pdf = { version = ">=0.2.2, <0.4", optional = true }
+oxideav-scene = { version = ">=0.1.4, <0.3", optional = true }
 # Eager 3D types + decoder registry (behind `mesh`).
 oxideav-mesh3d = { version = "0.0", optional = true }
 # FBX decoder is wired directly because the published `oxideav-meta`'s
