@@ -330,7 +330,7 @@ const MAGIC_LEN: usize = 1024;
 /// [`ping_format`](crate::ping_format) / [`ping_format_with`](crate::ping_format_with)
 /// may **read** from a source, in total.
 ///
-/// This is the fast path's contract: one [`MAGIC_LEN`]-byte magic peek
+/// This is the fast path's contract: one `MAGIC_LEN`-byte magic peek
 /// plus the container registry's fixed 256 KiB probe window — both taken
 /// from the **start** of the source, with the cursor restored afterwards.
 /// `ping_format` enforces the bound at the reader level (a read past it

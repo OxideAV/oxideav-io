@@ -1,7 +1,7 @@
 //! `oxideav-io` — a generic Rust entry point for opening media.
 //!
 //! Hand it a path (or a URI, bytes, or a reader) and it auto-detects the
-//! format and dispatches through the [`oxideav-core`] registries to
+//! format and dispatches through the [`oxideav-core`](oxideav_core) registries to
 //! return a decoded [`Opened`] value:
 //!
 //! * still images decode eagerly to a packed [`RgbaImage`] — or, through
