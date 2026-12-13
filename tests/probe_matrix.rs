@@ -272,7 +272,7 @@ fn matroska_rows_carry_pcm_and_flac_payloads() {
 #[test]
 fn raw_mp3_stream_is_detected_with_rate_and_duration() {
     // MP3 is a raw packet stream — no muxer, just concatenated frames.
-    let (packets, _params) = {
+    let packets = {
         let c = ctx();
         let mut params = CodecParameters::audio(CodecId::new("mp3"));
         params.sample_rate = Some(44100);
@@ -300,20 +300,30 @@ fn raw_mp3_stream_is_detected_with_rate_and_duration() {
                 Err(e) => panic!("mp3 receive_packet: {e}"),
             }
         }
-        (pkts, params)
+        pkts
     };
-    let bytes: Vec<u8> = packets
-        .iter()
-        .flat_map(|p| p.data.iter().copied())
-        .collect();
-    let info = media_row("mp3-raw", &bytes, "mp3");
-    let s = info.first_audio().expect("audio stream");
-    assert_eq!(s.codec, "mp3");
-    assert_eq!(s.sample_rate, Some(44100));
-    assert_eq!(s.channels, Some(1));
-    // 8 × 1152 samples @ 44.1 kHz ≈ 0.209 s (frame-quantized).
-    let dur = info.duration_secs.expect("mp3 stream duration");
-    assert!((0.19..0.22).contains(&dur), "mp3 duration: {dur}");
+    // Flush can emit one more frame for buffered samples. This raw stream
+    // has no gapless tag, so every complete MPEG-1 Layer III frame counts.
+    assert!((8..=9).contains(&packets.len()));
+    let mut bytes = Vec::new();
+    for (index, packet) in packets.iter().enumerate() {
+        bytes.extend_from_slice(&packet.data);
+        let frames = index + 1;
+        if frames < 8 {
+            continue;
+        }
+        let info = media_row("mp3-raw", &bytes, "mp3");
+        let s = info.first_audio().expect("audio stream");
+        assert_eq!(s.codec, "mp3");
+        assert_eq!(s.sample_rate, Some(44100));
+        assert_eq!(s.channels, Some(1));
+        let expected = (frames * 1152) as f64 / 44100.0;
+        let dur = info.duration_secs.expect("mp3 stream duration");
+        assert!(
+            (dur - expected).abs() <= 1e-6,
+            "{frames} MP3 frames took {dur}s"
+        );
+    }
 }
 
 // ───────────────────────── subtitle rows ─────────────────────────
