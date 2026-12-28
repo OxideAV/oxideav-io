@@ -65,7 +65,7 @@ mesh = [
 # Registry framework — the source of every Decoder / Demuxer /
 # RuntimeContext we orchestrate. Optional + behind `registry` so a
 # future standalone slice of this crate can drop the framework.
-oxideav-core = { version = "0.1", optional = true }
+oxideav-core = { version = "0.3", optional = true }
 # The image gateway (Layer 2 of IMAGE_CRATE_API.md). Every still-image
 # decode, pixel-layout conversion, encode and mux in this crate goes
 # through it; `oxideav_image::Image` is part of this crate's public API
